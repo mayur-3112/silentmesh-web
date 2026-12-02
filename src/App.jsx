@@ -398,6 +398,7 @@ export default function App() {
               <a href="/blog/">Blog</a>
               <a href="https://www.linkedin.com/company/silentmesh-systems" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="https://github.com/SilentMesh-Systems" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.reddit.com/r/SilentMesh/" target="_blank" rel="noopener noreferrer">r/SilentMesh</a>
             </nav>
           </div>
           <div className="foot-bottom">
