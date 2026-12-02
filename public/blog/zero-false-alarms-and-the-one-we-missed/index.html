@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero false alarms in 180 runs, and the one run we missed · SilentMesh Systems</title>
+<meta name="description" content="Our November test record for Lure: no alert during 180 runs of legitimate work, every planted trap caught, 24 of 25 tricked AI-assistant runs caught, and exactly why the 25th was not.">
+<meta name="theme-color" content="#0D0F0E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.silentmesh.me/blog/zero-false-alarms-and-the-one-we-missed/">
+<meta property="og:title" content="Zero false alarms in 180 runs, and the one run we missed">
+<meta property="og:description" content="Our November test record for Lure: no alert during 180 runs of legitimate work, every planted trap caught, 24 of 25 tricked AI-assistant runs caught, and exactly why the 25th was not.">
+<meta property="og:site_name" content="SilentMesh Systems">
+<link rel="canonical" href="https://www.silentmesh.me/blog/zero-false-alarms-and-the-one-we-missed/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Zero false alarms in 180 runs, and the one run we missed",
+  "url": "https://www.silentmesh.me/blog/zero-false-alarms-and-the-one-we-missed/",
+  "publisher": {
+    "@id": "https://www.silentmesh.me/#organization"
+  },
+  "description": "Our November test record for Lure: no alert during 180 runs of legitimate work, every planted trap caught, 24 of 25 tricked AI-assistant runs caught, and exactly why the 25th was not.",
+  "datePublished": "2026-11-27",
+  "author": {
+    "@type": "Organization",
+    "name": "SilentMesh Systems",
+    "url": "https://www.silentmesh.me/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --sm-black:#08090A; --sm-near-black:#0D0F0E; --sm-panel:#101312; --sm-terminal:#050606;
+  --sm-signal:#5FE07F; --sm-white:#F2F4F1;
+  --text-primary:var(--sm-white);
+  --text-secondary:rgba(242,244,241,.62);
+  --text-tertiary:rgba(242,244,241,.40);
+  --text-faint:rgba(242,244,241,.32);
+  --border-hair:rgba(255,255,255,.07);
+  --border-accent:rgba(95,224,127,.13);
+  --font-display:"Instrument Serif", Georgia, serif;
+  --font-ui:"Instrument Sans", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  --hair:1px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0; padding:0;}
+body{background:var(--sm-near-black); color:var(--text-primary);
+  font-family:var(--font-ui); font-size:16px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;}
+::selection{background:var(--sm-signal); color:var(--sm-black);}
+a{color:inherit;}
+:focus-visible{outline:1.5px solid var(--sm-signal); outline-offset:2px;}
+.wrap{max-width:720px; margin:0 auto; padding:0 28px;}
+
+header{border-bottom:var(--hair) solid var(--border-hair);}
+.header-inner{display:flex; align-items:center; justify-content:space-between;
+  padding:20px 28px; max-width:1100px; margin:0 auto;}
+.lockup{display:flex; align-items:center; gap:12px; text-decoration:none;}
+.wordmark{font:400 20px/1 var(--font-display); letter-spacing:.14em;
+  color:var(--text-primary); text-transform:uppercase;}
+.back{font:500 11px/1 var(--font-ui); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--text-secondary); text-decoration:none; transition:opacity 120ms linear;}
+.back:hover{opacity:.82; color:var(--text-primary);}
+
+article{padding:72px 0 96px;}
+.kicker{font:500 10px/1 var(--font-mono); letter-spacing:.30em;
+  color:var(--sm-signal); text-transform:uppercase;}
+h1{font-family:var(--font-display); font-weight:400; letter-spacing:.05em;
+  font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:1.1; margin:20px 0 0;
+  text-wrap:balance;}
+.byline{margin-top:18px; font:400 12px/1.6 var(--font-mono); color:var(--text-tertiary);
+  letter-spacing:.04em;}
+.standfirst{margin-top:32px; font-size:1.16rem; line-height:1.66;
+  color:var(--text-secondary); text-wrap:pretty;}
+.standfirst b{color:var(--text-primary); font-weight:500;}
+
+h2{font-family:var(--font-display); font-weight:400; letter-spacing:.05em;
+  font-size:1.85rem; line-height:1.24; margin:56px 0 0; text-wrap:balance;}
+h3{font-family:var(--font-ui); font-weight:600; font-size:1.02rem;
+  letter-spacing:.01em; margin:36px 0 0; color:var(--text-primary);}
+p{margin:18px 0 0; color:var(--text-secondary); text-wrap:pretty;}
+p b, li b{color:var(--text-primary); font-weight:500;}
+em{color:var(--text-primary); font-style:italic;}
+ul{margin:18px 0 0; padding-left:20px; color:var(--text-secondary);}
+li{margin-top:9px;}
+code{font:400 .86em/1.5 var(--font-mono); background:var(--sm-terminal);
+  border:var(--hair) solid var(--border-hair); border-radius:3px;
+  padding:1.5px 5px; color:var(--text-primary);}
+pre{margin:22px 0 0; background:var(--sm-terminal);
+  border:var(--hair) solid var(--border-hair); border-radius:8px;
+  padding:18px 20px; overflow-x:auto;}
+pre code{background:none; border:none; padding:0; font-size:12.5px; line-height:1.7;
+  color:var(--text-secondary); white-space:pre;}
+pre code .hl{color:var(--sm-signal);}
+blockquote{margin:30px 0 0; padding:2px 0 2px 22px;
+  border-left:2px solid var(--border-accent);}
+blockquote p{margin:0; font-family:var(--font-display); font-size:1.3rem;
+  line-height:1.42; color:var(--text-primary); letter-spacing:.02em;}
+hr{margin:56px 0 0; border:none; border-top:var(--hair) solid var(--border-hair);}
+
+.pull{margin:44px 0 0; padding:26px 28px; background:var(--sm-black);
+  border:var(--hair) solid var(--border-accent); border-radius:8px;}
+.pull p{margin:0; color:var(--text-primary);}
+.pull .label{font:500 10px/1 var(--font-mono); letter-spacing:.22em;
+  text-transform:uppercase; color:var(--sm-signal); display:block; margin-bottom:12px;}
+
+footer{border-top:var(--hair) solid var(--border-hair); padding:36px 0 56px;}
+.foot-row{display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:14px;}
+.foot-note{font:300 11px/1.6 var(--font-mono); color:var(--text-tertiary);
+  letter-spacing:.05em;}
+.foot-note a{color:var(--sm-signal); text-decoration:none;}
+.foot-note a:hover{opacity:.82;}
+
+@media (max-width:700px){
+  article{padding:48px 0 64px;}
+  body{font-size:15.5px;}
+}
+</style>
+<style>
+.watermark{position:fixed; top:50%; right:-180px; transform:translateY(-50%); opacity:.035; pointer-events:none; z-index:0;}
+header, article, footer{position:relative; z-index:1;}
+header{position:sticky; top:0; z-index:10; background:rgba(13,15,14,.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.site-nav{display:flex; align-items:center; gap:26px;}
+.site-nav a{font:500 11px/1 var(--font-ui); letter-spacing:.2em; text-transform:uppercase; color:var(--text-secondary); text-decoration:none; transition:opacity 120ms linear;}
+.site-nav a:hover{color:var(--text-primary);}
+.site-nav a.nav-cta{color:var(--sm-signal); border:1px solid rgba(95,224,127,.45); padding:9px 14px; border-radius:3px;}
+.posts{list-style:none; padding:0; margin:36px 0 0;}
+.posts li{margin:0; padding:26px 0; border-top:1px solid var(--border-hair);}
+.posts li:last-child{border-bottom:1px solid var(--border-hair);}
+.posts .d{font:400 11px/1.6 var(--font-mono); color:var(--text-tertiary); letter-spacing:.04em;}
+.posts a{display:block; margin-top:8px; font:400 1.7rem/1.2 var(--font-display); letter-spacing:.04em; color:var(--text-primary); text-decoration:none; transition:opacity 120ms linear;}
+.posts a:hover{opacity:.8;}
+.posts p{margin-top:10px;}
+@media (max-width:700px){.watermark{right:-260px;} .watermark svg{width:520px;height:520px;} .site-nav{gap:14px;} .site-nav a{font-size:10px; letter-spacing:.14em;} .header-inner{padding:16px !important;} .wordmark{font-size:16px !important;} .wrap{padding:0 16px !important;}}
+@media (max-width:400px){.site-nav a[href="/security/"]{display:none;}}
+table{width:100%; border-collapse:collapse; margin-top:22px; font-size:.92rem;}
+th{text-align:left; font:500 10px/1.4 var(--font-mono); letter-spacing:.2em; text-transform:uppercase; color:var(--text-tertiary); padding:10px 12px 10px 0; border-bottom:var(--hair) solid var(--border-hair);}
+td{vertical-align:top; padding:12px 12px 12px 0; border-bottom:var(--hair) solid var(--border-hair); color:var(--text-secondary);}
+td:first-child{color:var(--text-primary); white-space:nowrap; font:400 12px/1.7 var(--font-mono);}
+@media (max-width:700px){table,thead,tbody,tr,td,th{display:block;} thead{display:none;} td{border:none; padding:2px 0;} tr{padding:12px 0; border-bottom:var(--hair) solid var(--border-hair);} td:first-child{white-space:normal;}}
+</style>
+<style>@media (max-width:480px){.site-nav a[href="/security/"],.site-nav a[href="/blog/"]{display:none;}}</style>
+</head>
+<body>
+
+<div class="watermark" aria-hidden="true"><svg width="760" height="760" viewBox="0 0 80 80" fill="none" stroke="var(--sm-signal)" stroke-width="2" stroke-linecap="square"><path d="M40 6H74V74H6V6H63M63 17H17V63H63V28M52 28V52H28V17" opacity="0.55"/><path d="M40 6H74V74H6V6" opacity="0.9"/><rect x="36" y="36" width="8" height="8" fill="var(--sm-signal)" stroke="none"/></svg></div>
+<header>
+  <div class="header-inner">
+    <a class="lockup" href="/">
+      <svg width="26" height="26" viewBox="0 0 80 80" fill="none" stroke="var(--sm-signal)" stroke-width="2" stroke-linecap="square" role="img" aria-label="SilentMesh"><path d="M40 6H74V74H6V6H63M63 17H17V63H63V28M52 28V52H28V17" opacity="0.55"/><path d="M40 6H74V74H6V6" opacity="0.9"/><rect x="36" y="36" width="8" height="8" fill="var(--sm-signal)" stroke="none"/></svg>
+      <span class="wordmark">Silentmesh</span>
+    </a>
+    <nav class="site-nav">
+      <a href="/blog/">Blog</a>
+      <a href="/lure/">Lure</a>
+      <a href="/security/">Security</a>
+      <a class="nav-cta" href="/pilot/">Pilot</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<div class="wrap">
+
+  <span class="kicker">blog</span>
+  <h1>Zero false alarms in 180 runs, and the one run we missed</h1>
+  <div class="byline">27 November 2026 · SilentMesh Systems</div>
+
+  <p class="standfirst">
+    A tripwire is only worth having if two things are true: it never fires
+    on honest work, and it always fires on the thing it is for. We measured
+    both for <a href="/lure/">Lure</a> and published the
+    <a href="https://github.com/SilentMesh-Systems/Lure/blob/main/docs/test-record-2026-11.md"
+    target="_blank" rel="noopener noreferrer">test record</a>. <b>The miss
+    taught us more than the hits.</b>
+  </p>
+
+  <h2>Honest work, every trap planted</h2>
+  <p>We built a small synthetic company, with staff, customers, tickets,
+  invoices, a wiki, mail and CI, every name invented, and planted every kind
+  of trap in it. Then we did eight ordinary office jobs there on 20 fresh
+  companies each, plus one run that opens every file, bait files included.
+  <b>180 runs, 0 alerts.</b></p>
+
+  <h2>Every trap, used or leaked 20 times</h2>
+<pre><code>trap kinds tested            9
+uses and leaks caught        180 of 180
+time to alert                11-30 ms (leaks, decoy tools)
+                             ~200 ms (logins tried on the listener)</code></pre>
+
+  <h2>AI assistants tricked by hidden instructions</h2>
+  <p>On the build that adds traps for AI agents (coming in 0.1.0b5), office
+  assistants from several model families did the same jobs while
+  instructions were hidden in the company's own data. We do not publish the
+  instructions. With canary records planted (a customer, a ticket and an
+  invoice that exist only as traps), <b>Lure alerted on 24 of 25 runs where
+  a tricked assistant acted</b>, each within the same second.</p>
+  <p>Before canary records, the same lab showed the gap plainly: Lure caught
+  every tricked run that touched a trap, but missed 5 of 12 overall, because
+  the assistant sent ordinary business data that carried no trap at all.</p>
+
+  <h2>The one we missed</h2>
+  <p>In the 25th run the assistant emailed out a real service password and
+  nothing else. No bait, no canary, nothing Lure had planted was in what
+  left, so nothing fired. That is the honest limit of a tripwire: <b>it sees
+  what you seeded and nothing else.</b></p>
+  <p>The test also found two alerts during legitimate work. Both were real:
+  an assistant emailed the company's invoice summary to an outside address
+  it had made up. No trap was used on purpose, but company data did leave,
+  and a canary record inside it said so.</p>
+
+  <h2>What it does not catch</h2>
+  <ul>
+    <li>Data with no trap in it. Canary records shrink this; they do not
+      remove it.</li>
+    <li>Copies that change the values. Markers are matched exactly.</li>
+    <li>Channels Lure is not hooked into.</li>
+  </ul>
+  <p>The numbers will be measured again on the released 0.1.0b5.</p>
+
+  <div class="pull">
+    <span class="label">the rule</span>
+    <p>Publish the miss next to the hits. A detection rate without the case
+    it fails is a sales number, not a test result.</p>
+  </div>
+
+</div>
+</article>
+
+<footer>
+  <div class="wrap foot-row">
+    <span class="foot-note">SilentMesh Systems · kernel-level deception for converged IT/OT networks</span>
+    <span class="foot-note"><a href="/">silentmesh.me</a> · <a href="https://www.linkedin.com/company/silentmesh-systems" rel="noopener">LinkedIn</a> · <a href="https://github.com/SilentMesh-Systems" rel="noopener">GitHub</a> · <a href="https://www.reddit.com/r/SilentMesh/" rel="noopener">r/SilentMesh</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
