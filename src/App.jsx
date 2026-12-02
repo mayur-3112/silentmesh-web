@@ -119,17 +119,17 @@ export default function App() {
         <section className="lure-hero" aria-labelledby="lure-h">
           <div className="wrap lure-grid">
             <div>
-              <span className="lure-kicker">New · free · open source · 8 November</span>
+              <span className="lure-kicker">Free · open source · now 0.1.0b4</span>
               <h1 id="lure-h" className="lure-title">SilentMesh <span>Lure</span></h1>
               <p className="lure-tag">Planted credentials that give the attacker away.</p>
-              <p className="lure-lede">Fake passwords, saved Remote Desktop files and vendor VPN profiles, planted where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it. A quiet safety net for any network, from a home router to a data centre. Free, and nothing is sent to us.</p>
+              <p className="lure-lede">Fake passwords, saved Remote Desktop files and vendor VPN profiles, planted where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it. A quiet safety net for any network, from a home router to a data centre. Free, and your alerts go only to you.</p>
               <div className="hero-ctas">
                 <a className="btn btn-primary" href="/lure/">See how Lure works</a>
                 <a className="btn btn-outline" href="https://github.com/SilentMesh-Systems/Lure" target="_blank" rel="noopener noreferrer">On GitHub</a>
               </div>
               <ul className="lure-facts">
                 <li><b>Alerts on use</b><span>not on open, so scans and backups never page you</span></li>
-                <li><b>Runs locally</b><span>your webhook, syslog or dashboard</span></li>
+                <li><b>Runs locally</b><span>your dashboard, email, chat or syslog</span></li>
                 <li><b>Apache-2.0</b><span>Python standard library only</span></li>
               </ul>
             </div>
