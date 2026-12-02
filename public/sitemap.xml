@@ -49,6 +49,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.silentmesh.me/blog/our-tripwire-could-be-silenced/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.silentmesh.me/blog/zero-false-alarms-and-the-one-we-missed/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.silentmesh.me/blog/lure-on-our-own-laptop/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.silentmesh.me/blog/why-lure-alerts-on-use/</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.silentmesh.me/blog/faster-when-we-made-it-safer/</loc>
     <lastmod>2026-10-03</lastmod>
     <changefreq>yearly</changefreq>
