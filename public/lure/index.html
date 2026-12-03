@@ -264,7 +264,7 @@ footer{border-top:1px solid var(--l-rim) !important;}
       <img class="hero-mark" src="lure-mark.png" alt="SilentMesh Lure mark: a glowing lime crescent on a dark tile" width="148" height="148">
       <span class="kicker">free &middot; open source &middot; apache-2.0</span>
       <h1>SilentMesh Lure</h1>
-      <div class="byline">Lure by SilentMesh &middot; v0.1.0b4 beta &middot; updated 2 December 2026</div>
+      <div class="byline">Lure by SilentMesh &middot; v0.1.0b5 beta &middot; updated 3 December 2026</div>
       <p class="tagline">Planted credentials that give the attacker away.</p>
       <p>A quiet safety net for any network, from a home router to a data centre. Free for everyone. Attackers often get in with a stolen VPN or jump-host login, then hunt for more saved passwords. Lure plants fake ones. If anyone tries to use one, you get an alert naming the file and where you planted it.</p>
       <div class="ctas">
@@ -361,7 +361,7 @@ listening: rdp 3389, http 8080, openvpn 1194
       <div class="feat"><h3>Plain-language alerts</h3><p>Every alert says who (this computer, a device on your network, or the internet), which bait, how it was used and what to do next, in the dashboard, popups, email and chat. <code>lure explain</code> prints the same for any alert.</p></div>
       <div class="feat"><h3>An operator console</h3><p><code>lure listen --ui</code> opens a local dashboard: one incident per source, a timeline with the MITRE ATT&amp;CK technique, a live feed, bait inventory, CSV and JSON export, and a button that fires a real test login at your own listener.</p></div>
       <div class="feat"><h3>Alerts where you already are</h3><p>Desktop popups on Windows, Linux and macOS, email through your own Gmail or Outlook, Slack, Teams, Discord and ntfy, syslog for your SIEM. A &ldquo;still listening&rdquo; message every 7 days means silence never means &ldquo;is it broken?&rdquo;.</p></div>
-      <div class="feat"><h3>A tamper alarm</h3><p>An intruder who finds Lure may simply stop it. <code>--alive-url</code> pings a dead-man service every few minutes, so you hear about it when the pings stop. The alert log is append-only.</p></div>
+      <div class="feat"><h3>A tamper alarm</h3><p>An intruder who finds Lure may simply stop it. <code>--alive-url</code> pings a dead-man service every few minutes, so you hear about it when the pings stop. Each line of the alert log carries a hash of the one before, so <code>lure log verify</code> shows an edited or removed line.</p></div>
       <div class="feat"><h3>For AI agents too</h3><p>An MCP server lets AI assistants read alerts, check status and set baits up. It is listed in the official MCP Registry.</p></div>
       <div class="feat"><h3>Updates only with your yes</h3><p>Lure checks PyPI once a day and only tells you. <code>lure update</code> shows what changed and installs only when you type yes. Releases publish only after tests pass and a reviewer approves.</p></div>
     </div>
@@ -383,11 +383,17 @@ listening: rdp 3389, http 8080, openvpn 1194
   </section>
 
   <section aria-labelledby="next">
-    <h2 id="next">Coming in 0.1.0b5</h2>
-    <ul>
-      <li><b><code>lure check</code></b> finds the real passwords and keys an intruder would find on a machine first (config and <code>.env</code> files, browser password exports, saved Remote Desktop logins) and the ports it exposes, each with evidence and a fix. Local only; secret values are masked.</li>
-      <li><b>Traps for AI agents:</b> canary documents and records that alert when their data leaves, bait API keys, and decoy tools an assistant should never call.</li>
-    </ul>
+    <h2 id="next">New in 0.1.0b5</h2>
+    <p class="lead">Released 3 December 2026. Lure now guards your real secrets and the AI agents on your machine, and tells you every week that it is working. Everything stays local.</p>
+    <div class="grid2">
+      <div class="feat"><h3>Find and guard real secrets</h3><p><code>lure check</code> finds the real passwords and keys an intruder would find first (config and <code>.env</code> files, browser password exports, saved Remote Desktop logins) and the ports the machine exposes, each with evidence and a fix. <code>lure guard add</code> then remembers each one as a salted fingerprint, never the value, and raises a high alert if it is sent out. <code>--since-last</code> shows only what changed.</p></div>
+      <div class="feat"><h3>Traps for AI agents</h3><p>Bait API keys, canary documents and canary records (a customer, a ticket, an invoice that exist only as traps), and decoy tools no legitimate task calls. <code>lure hook install claude-code</code> checks every tool call before it runs; <code>lure hook generic</code> works with any agent.</p></div>
+      <div class="feat"><h3>Agent hold and memory watch</h3><p>When an alert shows an agent was turned, Lure pauses agents until a person runs <code>lure hold release</code>. It also reads what coding agents remember and obey (CLAUDE.md, AGENTS.md, Cursor and Copilot rules, MCP server lists) for hidden text and instruction overrides, and re-checks every 10 minutes.</p></div>
+      <div class="feat"><h3>More places a leak is seen</h3><p><code>lure scan</code> checks text before it is sent, <code>lure relay</code> is a local mail relay that refuses mail carrying a guarded secret or a trap, and <code>lure clipboard</code> alerts when a bait or canary is copied.</p></div>
+      <div class="feat"><h3>A weekly digest</h3><p>The weekly &ldquo;still listening&rdquo; message now classifies every touch (scanner, password guessing, bait used, agent turned, real secret left) with its ATT&amp;CK technique, and calls background noise noise. <code>lure digest</code> runs it any time.</p></div>
+      <div class="feat"><h3>A monthly fire drill</h3><p>Lure sends itself a one-time test login a minute after it starts and every 30 days, and the digest says it passed. Releases now ship SHA256SUMS and PyPI provenance attestations.</p></div>
+    </div>
+    <p>Upgrade with <code>lure update</code>. Full list in the <a href="https://github.com/SilentMesh-Systems/Lure/releases/tag/v0.1.0b5" target="_blank" rel="noopener noreferrer">release notes</a>. The test record numbers above will be measured again on 0.1.0b5.</p>
   </section>
 
   <section aria-labelledby="quick-start">
@@ -396,7 +402,7 @@ listening: rdp 3389, http 8080, openvpn 1194
     <div class="code"><pre><code>pipx install --pip-args=--pre silentmesh-lure</code></pre><button class="copy" type="button" hidden>Copy</button></div>
     <p><b>See it work in under a minute.</b> The demo plants baits on localhost, opens the dashboard and plays an attacker:</p>
     <div class="code"><pre><code>lure demo</code></pre><button class="copy" type="button" hidden>Copy</button></div>
-    <p><b>Then deploy for real.</b> <code>init</code> writes baits pointing at this machine and tells you the next step; start the listener, then prove it from another terminal:</p>
+    <p><b>Then deploy for real.</b> <code>init</code> first shows what an intruder would find on this machine and where baits work best, offers to guard your real secrets, then writes baits pointing at this machine. Start the listener, then prove it from another terminal:</p>
     <div class="code"><pre><code>lure init
 lure listen --manifest baits/manifest.json --ui
 lure test --manifest baits/manifest.json</code></pre><button class="copy" type="button" hidden>Copy</button></div>
@@ -412,7 +418,7 @@ lure test --manifest baits/manifest.json</code></pre><button class="copy" type="
       <li><span class="sev sev-high">flood</span>More junk attempts than the alert budget allows, which can be an attempt to hide a real bait login. Bait logins are still alerted.</li>
     </ul>
     <div class="grid2">
-      <div class="feat"><h3>Data handling</h3><p>Lure runs entirely on your own machines. The listener records the connecting IP and port, the service, the time and the username offered, and sends that only to your sinks. Passwords are never read or stored. SilentMesh receives only the anonymous usage statistics described above, never IP addresses, hostnames, usernames, bait names or alert details.</p></div>
+      <div class="feat"><h3>Data handling</h3><p>Lure runs entirely on your own machines. The listener records the connecting IP and port, the service, the time and the username offered, and sends that only to your sinks. Passwords are never read or stored. <code>lure check</code> and <code>lure guard</code> keep only masked hints and salted fingerprints, on this machine. SilentMesh receives only the anonymous usage statistics described above, never IP addresses, hostnames, usernames, bait names or alert details.</p></div>
       <div class="feat"><h3>Use responsibly</h3><p>Only plant baits on systems you own or are authorised to protect. Whoever runs the listener controls the data it records (IP addresses and usernames can be personal data, for example under India's DPDP Act 2023) and handles it under their own law.</p></div>
     </div>
     <h3>Limits</h3>

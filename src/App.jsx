@@ -119,7 +119,7 @@ export default function App() {
         <section className="lure-hero" aria-labelledby="lure-h">
           <div className="wrap lure-grid">
             <div>
-              <span className="lure-kicker">Free · open source · now 0.1.0b4</span>
+              <span className="lure-kicker">Free · open source · now 0.1.0b5</span>
               <h1 id="lure-h" className="lure-title">SilentMesh <span>Lure</span></h1>
               <p className="lure-tag">Planted credentials that give the attacker away.</p>
               <p className="lure-lede">Fake passwords, saved Remote Desktop files and vendor VPN profiles, planted where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it. A quiet safety net for any network, from a home router to a data centre. Free, and your alerts go only to you.</p>
