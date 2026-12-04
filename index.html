@@ -54,6 +54,71 @@
   }
   </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://www.silentmesh.me/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SilentMesh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SilentMesh is kernel-level deception for industrial networks. It places decoy controllers that answer Modbus/TCP, S7comm, IEC 60870-5-104, DNP3 and OPC UA, plus a decoy Windows file share, on the plant network. Nothing legitimate talks to them, so any contact is a real signal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can SilentMesh disrupt a plant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is built not to. It never sits inline and never blocks or drops traffic: one host beside the network, and a kernel program that can only pass a packet or hand it to a decoy. If the software stops, the kernel lets go. In tests 20,000 random packets per kernel passed byte for byte on five Linux kernels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an attacker tell a SilentMesh decoy from a real PLC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SilentMesh use AI to decide what is an attack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Verdicts come from fixed rules, and every incident shows the reasons behind it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does any plant data leave the site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not unless you choose. Every alert destination is off until configured, and the decoys only answer: nothing connects out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can a plant try SilentMesh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With a pilot on one segment you choose: two weeks in monitor mode that changes nothing, then 30 days with the decoys on against pass criteria agreed in writing, then a report. You can unplug the host at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between SilentMesh and Lure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lure is the free, open-source tool that plants fake credentials on the IT side of any network. SilentMesh is the full product, which places decoy controllers on the plant network itself."
+      }
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -70,6 +135,21 @@
         <li>It never sits between an HMI and a controller.</li>
         <li>It fails open: if the software stops, the kernel releases its hook; if it freezes, a kernel lease lapses within about 9 seconds.</li>
       </ul>
+      <h2>Questions</h2>
+      <h3>What is SilentMesh?</h3>
+      <p>SilentMesh is kernel-level deception for industrial networks. It places decoy controllers that answer Modbus/TCP, S7comm, IEC 60870-5-104, DNP3 and OPC UA, plus a decoy Windows file share, on the plant network. Nothing legitimate talks to them, so any contact is a real signal.</p>
+      <h3>Can SilentMesh disrupt a plant?</h3>
+      <p>It is built not to. It never sits inline and never blocks or drops traffic: one host beside the network, and a kernel program that can only pass a packet or hand it to a decoy. If the software stops, the kernel lets go. In tests 20,000 random packets per kernel passed byte for byte on five Linux kernels.</p>
+      <h3>Can an attacker tell a SilentMesh decoy from a real PLC?</h3>
+      <p>Timing is the cheapest test, so the decoys answer in a real controller&#x27;s scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster.</p>
+      <h3>Does SilentMesh use AI to decide what is an attack?</h3>
+      <p>No. Verdicts come from fixed rules, and every incident shows the reasons behind it.</p>
+      <h3>Does any plant data leave the site?</h3>
+      <p>Not unless you choose. Every alert destination is off until configured, and the decoys only answer: nothing connects out.</p>
+      <h3>How can a plant try SilentMesh?</h3>
+      <p>With a pilot on one segment you choose: two weeks in monitor mode that changes nothing, then 30 days with the decoys on against pass criteria agreed in writing, then a report. You can unplug the host at any time.</p>
+      <h3>What is the difference between SilentMesh and Lure?</h3>
+      <p>Lure is the free, open-source tool that plants fake credentials on the IT side of any network. SilentMesh is the full product, which places decoy controllers on the plant network itself.</p>
       <h2>Evidence</h2>
       <ul>
         <li>Fail-open tested on every code change on Linux kernels 6.6 to 7.2.</li>

@@ -314,3 +314,10 @@ footer{padding:48px 0 40px; border-top:var(--hair) solid var(--border-hair); bac
 @keyframes lureGlow{50%{filter:brightness(1.18);}}
 @media (prefers-reduced-motion:reduce){.lure-art img{animation:none;}}
 @media (max-width:860px){.lure-grid{grid-template-columns:1fr;}.lure-art{order:-1;}.lure-art img{width:min(260px,70%);}.lure-hero{padding:48px 0 56px;}}
+
+/* Questions: answer-first headings for readers and AI assistants */
+.faq{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; margin-top:44px; background:var(--border-hair);}
+.faq-item{background:var(--surface-page); padding:26px 24px 28px;}
+.faq-item h3{font-size:1.2rem; line-height:1.3; color:var(--text-primary); margin:0;}
+.faq-item p{margin:10px 0 0; font-size:.95rem; line-height:1.6; color:var(--text-secondary);}
+@media (max-width:760px){.faq{grid-template-columns:1fr;}}

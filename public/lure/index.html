@@ -30,6 +30,71 @@
   "description": "Lure by SilentMesh: free, open-source credential lures for everyone, on any network. Planted credentials that give the attacker away. Alerts on use, not on open. Your alerts go only to you."
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://www.silentmesh.me/lure/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SilentMesh Lure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lure is a free, open-source (Apache-2.0) tool that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Lure detect an intruder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each bait carries its own fake username. When someone logs in with it at the listener host, over Remote Desktop, HTTP or OpenVPN, Lure raises a high alert. Opening, copying, backing up or scanning a bait file does nothing, so only real use fires an alert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Lure send my data to SilentMesh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Lure runs on your own machines and alerts go only to the dashboard, email, chat, webhook or syslog you configure. SilentMesh receives only anonymous usage statistics (command, version, OS, alert severity and service), and LURE_NO_TELEMETRY=1 turns those off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Lure catch a hijacked AI agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Since 0.1.0b5 Lure plants bait API keys, canary documents and records, and decoy tools that no legitimate task calls, and lure hook checks an agent's tool calls before they run. In our November 2026 test record it caught 24 of 25 runs where a tricked AI assistant acted on hidden instructions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Lure not catch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An attacker who never touches a bait, data with no trap in it, copies that change the values, and channels Lure is not hooked into. It covers the IT side: workstations, jump hosts and shares, not the control network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install Lure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run pipx install --pip-args=--pre silentmesh-lure, then lure demo to see it work in under a minute. It needs Python 3.9 or later and runs on Linux, Windows and Raspberry Pi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Lure free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lure is free for everyone and open source under the Apache-2.0 licence."
+      }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -123,6 +188,8 @@ footer{border-top:var(--hair) solid var(--border-hair); padding:36px 0 56px;}
   article{padding:48px 0 64px;}
   body{font-size:15.5px;}
 }
+.faq h3{margin:26px 0 0; font-size:1.05rem; color:var(--text-primary);}
+.faq p{margin:8px 0 0; color:var(--text-secondary);}
 </style>
 <style>
 .watermark{position:fixed; top:50%; right:-180px; transform:translateY(-50%); opacity:.035; pointer-events:none; z-index:0;}
@@ -427,6 +494,24 @@ lure test --manifest baits/manifest.json</code></pre><button class="copy" type="
       <li>It is a beta. It catches people who find and use credentials, not an attacker who never touches the baits.</li>
       <li>The VPN login is encrypted, so VPN baits are told apart by their own listener port.</li>
     </ul>
+  </section>
+
+  <section aria-labelledby="questions" class="faq">
+    <h2 id="questions">Questions</h2>
+    <h3>What is SilentMesh Lure?</h3>
+    <p>Lure is a free, open-source (Apache-2.0) tool that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it.</p>
+    <h3>How does Lure detect an intruder?</h3>
+    <p>Each bait carries its own fake username. When someone logs in with it at the listener host, over Remote Desktop, HTTP or OpenVPN, Lure raises a high alert. Opening, copying, backing up or scanning a bait file does nothing, so only real use fires an alert.</p>
+    <h3>Does Lure send my data to SilentMesh?</h3>
+    <p>No. Lure runs on your own machines and alerts go only to the dashboard, email, chat, webhook or syslog you configure. SilentMesh receives only anonymous usage statistics (command, version, OS, alert severity and service), and LURE_NO_TELEMETRY=1 turns those off.</p>
+    <h3>Can Lure catch a hijacked AI agent?</h3>
+    <p>Yes. Since 0.1.0b5 Lure plants bait API keys, canary documents and records, and decoy tools that no legitimate task calls, and lure hook checks an agent&#x27;s tool calls before they run. In our November 2026 test record it caught 24 of 25 runs where a tricked AI assistant acted on hidden instructions.</p>
+    <h3>What does Lure not catch?</h3>
+    <p>An attacker who never touches a bait, data with no trap in it, copies that change the values, and channels Lure is not hooked into. It covers the IT side: workstations, jump hosts and shares, not the control network.</p>
+    <h3>How do I install Lure?</h3>
+    <p>Run pipx install --pip-args=--pre silentmesh-lure, then lure demo to see it work in under a minute. It needs Python 3.9 or later and runs on Linux, Windows and Raspberry Pi.</p>
+    <h3>Is Lure free?</h3>
+    <p>Yes. Lure is free for everyone and open source under the Apache-2.0 licence.</p>
   </section>
 
   <div class="bridge">
