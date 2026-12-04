@@ -147,7 +147,7 @@ export default function App() {
               <ul className="lure-facts">
                 <li><b>Alerts on use</b><span>not on open, so scans and backups never page you</span></li>
                 <li><b>Runs locally</b><span>your dashboard, email, chat or syslog</span></li>
-                <li><b>Apache-2.0</b><span>Python standard library only</span></li>
+                <li><b>MIT or Apache-2.0</b><span>Python standard library only</span></li>
               </ul>
             </div>
             <div className="lure-art" aria-hidden="true"><img src="/lure/lure-mark-512.png" alt="" width="460" height="460" /></div>
