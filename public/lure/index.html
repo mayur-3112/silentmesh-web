@@ -41,7 +41,7 @@
       "name": "What is SilentMesh Lure?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lure is a free, open-source (Apache-2.0) tool that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it."
+        "text": "Lure is a free, open-source tool (MIT or Apache-2.0) that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it."
       }
     },
     {
@@ -89,7 +89,7 @@
       "name": "Is Lure free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Lure is free for everyone and open source under the Apache-2.0 licence."
+        "text": "Yes. Lure is free for everyone and open source: use it under the MIT or the Apache-2.0 licence, whichever suits you."
       }
     }
   ]
@@ -330,7 +330,7 @@ footer{border-top:1px solid var(--l-rim) !important;}
   <div class="hero">
     <div>
       <img class="hero-mark" src="lure-mark.png" alt="SilentMesh Lure mark: a glowing lime crescent on a dark tile" width="148" height="148">
-      <span class="kicker">free &middot; open source &middot; apache-2.0</span>
+      <span class="kicker">free &middot; open source &middot; mit or apache-2.0</span>
       <h1>SilentMesh Lure</h1>
       <div class="byline">Lure by SilentMesh &middot; v0.1.0b5 beta &middot; updated 3 December 2026</div>
       <p class="tagline">Planted credentials that give the attacker away.</p>
@@ -500,7 +500,7 @@ lure test --manifest baits/manifest.json</code></pre><button class="copy" type="
   <section aria-labelledby="questions" class="faq">
     <h2 id="questions">Questions</h2>
     <h3>What is SilentMesh Lure?</h3>
-    <p>Lure is a free, open-source (Apache-2.0) tool that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it.</p>
+    <p>Lure is a free, open-source tool (MIT or Apache-2.0) that plants fake credentials, such as a password spreadsheet, a saved Remote Desktop file and a vendor VPN profile, where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it.</p>
     <h3>How does Lure detect an intruder?</h3>
     <p>Each bait carries its own fake username. When someone logs in with it at the listener host, over Remote Desktop, HTTP or OpenVPN, Lure raises a high alert. Opening, copying, backing up or scanning a bait file does nothing, so only real use fires an alert.</p>
     <h3>Does Lure send my data to SilentMesh?</h3>
@@ -512,7 +512,7 @@ lure test --manifest baits/manifest.json</code></pre><button class="copy" type="
     <h3>How do I install Lure?</h3>
     <p>Run pipx install --pip-args=--pre silentmesh-lure, then lure demo to see it work in under a minute. It needs Python 3.9 or later and runs on Linux, Windows and Raspberry Pi.</p>
     <h3>Is Lure free?</h3>
-    <p>Yes. Lure is free for everyone and open source under the Apache-2.0 licence.</p>
+    <p>Yes. Lure is free for everyone and open source: use it under the MIT or the Apache-2.0 licence, whichever suits you.</p>
   </section>
 
   <div class="bridge">
