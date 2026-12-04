@@ -89,6 +89,23 @@ const POSTS = [
     ex: "For three days the fuzz step passed in 0.6 seconds having fuzzed nothing. A failing command inside a shell for-list is not caught by set -e." },
 ];
 
+const FAQ = [
+  ["What is SilentMesh?",
+   "SilentMesh is kernel-level deception for industrial networks. It places decoy controllers that answer Modbus/TCP, S7comm, IEC 60870-5-104, DNP3 and OPC UA, plus a decoy Windows file share, on the plant network. Nothing legitimate talks to them, so any contact is a real signal."],
+  ["Can SilentMesh disrupt a plant?",
+   "It is built not to. It never sits inline and never blocks or drops traffic: one host beside the network, and a kernel program that can only pass a packet or hand it to a decoy. If the software stops, the kernel lets go. In tests 20,000 random packets per kernel passed byte for byte on five Linux kernels."],
+  ["Can an attacker tell a SilentMesh decoy from a real PLC?",
+   "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster."],
+  ["Does SilentMesh use AI to decide what is an attack?",
+   "No. Verdicts come from fixed rules, and every incident shows the reasons behind it."],
+  ["Does any plant data leave the site?",
+   "Not unless you choose. Every alert destination is off until configured, and the decoys only answer: nothing connects out."],
+  ["How can a plant try SilentMesh?",
+   "With a pilot on one segment you choose: two weeks in monitor mode that changes nothing, then 30 days with the decoys on against pass criteria agreed in writing, then a report. You can unplug the host at any time."],
+  ["What is the difference between SilentMesh and Lure?",
+   "Lure is the free, open-source tool that plants fake credentials on the IT side of any network. SilentMesh is the full product, which places decoy controllers on the plant network itself."],
+];
+
 const LINKEDIN = "https://www.linkedin.com/in/mayur-agarwala-42603a21a/";
 
 export default function App() {
@@ -343,9 +360,24 @@ export default function App() {
           </div>
         </section>
 
+        <section id="questions">
+          <div className="wrap">
+            <SectionHeader index="06" label="questions" />
+            <h2 className="section-title">Straight answers.</h2>
+            <div className="faq">
+              {FAQ.map(([q, a]) => (
+                <div className="faq-item" key={q}>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="pilot">
           <div className="wrap">
-            <SectionHeader index="06" label="pilot" />
+            <SectionHeader index="07" label="pilot" />
             <div className="pilot">
               <div>
                 <h2 className="section-title">30 days on one segment you choose.</h2>
