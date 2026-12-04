@@ -190,7 +190,7 @@ footer{border-top:var(--hair) solid var(--border-hair); padding:36px 0 56px;}
 }
 .faq h3{margin:26px 0 0; font-size:1.05rem; color:var(--text-primary);}
 .faq p{margin:8px 0 0; color:var(--text-secondary);}
-.badge-row{margin:12px 0 0;} .badge-row img{display:block;}
+.badge-row{margin:12px 0 0;} .badge-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;} .badge-row img{display:block;}
 </style>
 <style>
 .watermark{position:fixed; top:50%; right:-180px; transform:translateY(-50%); opacity:.035; pointer-events:none; z-index:0;}
@@ -430,7 +430,7 @@ listening: rdp 3389, http 8080, openvpn 1194
       <div class="feat"><h3>An operator console</h3><p><code>lure listen --ui</code> opens a local dashboard: one incident per source, a timeline with the MITRE ATT&amp;CK technique, a live feed, bait inventory, CSV and JSON export, and a button that fires a real test login at your own listener.</p></div>
       <div class="feat"><h3>Alerts where you already are</h3><p>Desktop popups on Windows, Linux and macOS, email through your own Gmail or Outlook, Slack, Teams, Discord and ntfy, syslog for your SIEM. A &ldquo;still listening&rdquo; message every 7 days means silence never means &ldquo;is it broken?&rdquo;.</p></div>
       <div class="feat"><h3>A tamper alarm</h3><p>An intruder who finds Lure may simply stop it. <code>--alive-url</code> pings a dead-man service every few minutes, so you hear about it when the pings stop. Each line of the alert log carries a hash of the one before, so <code>lure log verify</code> shows an edited or removed line.</p></div>
-      <div class="feat"><h3>For AI agents too</h3><p>An MCP server lets AI assistants read alerts, check status and set baits up. It is listed in the official MCP Registry and on Serverdex.</p><p class="badge-row"><a href="https://serverdex.io/server/io-github-silentmesh-systems-lure?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Lure — listed on Serverdex" width="123" height="40" loading="lazy"></a></p></div>
+      <div class="feat"><h3>For AI agents too</h3><p>An MCP server lets AI assistants read alerts, check status and set baits up. It is listed in the official MCP Registry, on Glama and on Serverdex.</p><p class="badge-row"><a href="https://serverdex.io/server/io-github-silentmesh-systems-lure?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Lure — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure"><img src="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure/badges/score.svg" alt="Lure MCP server rated on Glama" height="40" loading="lazy"></a></p></div>
       <div class="feat"><h3>Updates only with your yes</h3><p>Lure checks PyPI once a day and only tells you. <code>lure update</code> shows what changed and installs only when you type yes. Releases publish only after tests pass and a reviewer approves.</p></div>
     </div>
   </section>
