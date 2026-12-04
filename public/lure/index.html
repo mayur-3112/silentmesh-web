@@ -336,8 +336,8 @@ footer{border-top:1px solid var(--l-rim) !important;}
       <p class="tagline">Planted credentials that give the attacker away.</p>
       <p>A quiet safety net for any network, from a home router to a data centre. Free for everyone. Attackers often get in with a stolen VPN or jump-host login, then hunt for more saved passwords. Lure plants fake ones. If anyone tries to use one, you get an alert naming the file and where you planted it.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="https://github.com/SilentMesh-Systems/Lure" rel="noopener">Get it on GitHub</a>
-        <a class="btn btn-ghost" href="#quick-start">Quick start</a>
+        <a class="btn btn-primary" href="#quick-start">Run the local demo</a>
+        <a class="btn btn-ghost" href="https://github.com/SilentMesh-Systems/Lure" rel="noopener">View on GitHub</a>
       </div>
     </div>
     <div class="term" role="img" aria-label="Terminal demo: lure generate writes 12 bait credentials in 6 files, lure listen starts on rdp 3389, http 8080 and openvpn 1194, then a high severity alert shows the bait username eng_maint_95aead from jump-host.rdp was used.">
@@ -465,12 +465,13 @@ listening: rdp 3389, http 8080, openvpn 1194
   </section>
 
   <section aria-labelledby="quick-start">
-    <h2 id="quick-start">Quick start</h2>
+    <h2 id="quick-start">Run the local demo</h2>
     <p><b>Install</b> (Python 3.9 or later, Linux, Windows or Raspberry Pi). On Kali, Debian and Ubuntu get pipx first with <code>sudo apt install pipx</code>:</p>
     <div class="code"><pre><code>pipx install --pip-args=--pre silentmesh-lure</code></pre><button class="copy" type="button" hidden>Copy</button></div>
-    <p><b>See it work in under a minute.</b> The demo plants baits on localhost, opens the dashboard and plays an attacker:</p>
+    <p><b>See your first alert.</b> The demo uses a fake credential on your own machine and opens the dashboard so you can see the alert. No production setup needed:</p>
     <div class="code"><pre><code>lure demo</code></pre><button class="copy" type="button" hidden>Copy</button></div>
-    <p><b>Then deploy for real.</b> <code>init</code> first shows what an intruder would find on this machine and where baits work best, offers to guard your real secrets, then writes baits pointing at this machine. Start the listener, then prove it from another terminal:</p>
+    <p><b>Did you see the alert?</b> <a href="https://github.com/SilentMesh-Systems/Lure/discussions/9">Tell us in one line</a> what worked or where you got stuck.</p>
+    <p><b>Ready to try it beyond the demo?</b> <code>init</code> first shows what an intruder would find on this machine and where baits work best, offers to guard your real secrets, then writes baits pointing at this machine. Start the listener, then prove it from another terminal:</p>
     <div class="code"><pre><code>lure init
 lure listen --manifest baits/manifest.json --ui
 lure test --manifest baits/manifest.json</code></pre><button class="copy" type="button" hidden>Copy</button></div>
