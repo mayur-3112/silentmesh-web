@@ -41,6 +41,17 @@ const STRENGTHS = [
   { n: "101.3 ms", l: "Modbus decoy median, against 100.9 ms on OpenPLC, a software PLC" },
 ];
 
+const WHY = [
+  ["threat", "Attacks on plants are rising", "Dragos counted 119 ransomware groups hitting 3,300 industrial organisations in 2025, up from 80 groups a year earlier."],
+  ["AI", "The skill needed is falling", "In a 2026 case Dragos analysed, an attacker with no plant knowledge used AI to find a water utility's SCADA gateway. The plant side was not breached."],
+  ["exposure", "Plants are reachable", "Claroty found that 40% of organisations it analysed have plant systems insecurely connected to the internet."],
+  ["cost", "Downtime costs more than protection", "Unplanned downtime averages USD 1.7 million an hour (Fluke, 2025). A tool that cannot stop the plant is the only kind a plant can afford to run."],
+  ["people", "Few plants have a security team", "Only 43% of US manufacturers employ a cybersecurity leader, 35% of small and mid-size ones (MxD, 2024). A decoy alert needs no learning period and no judgement call."],
+  ["clock", "Reporting rules set a date", "From EU NIS2 to India's CEA rules for power plants from 1 April 2027, operators now have hours, not weeks, to report an incident."],
+  ["agents", "Intruders include AI agents", "A planted trap catches a tricked AI agent the same way it catches a person. Lure caught 24 of 25 such runs in our November 2026 test record."],
+  ["kernel", "Safe deception is now cheap", "A small eBPF program in the Linux kernel lets one low-cost box answer as many controllers, at 17 to 45 ns of program time per packet, without sitting in plant traffic."],
+];
+
 const HOW = [
   { k: "the kernel", h: "The kernel is the safety switch",
     p: "A small eBPF program hands decoy-bound connections to the decoys and passes everything else byte for byte. It lives only as long as our daemon's kernel link; a lease covers the frozen case. If our software dies, the kernel undoes it." },
@@ -198,9 +209,25 @@ export default function App() {
           </div>
         </section>
 
+        <section id="why">
+          <div className="wrap">
+            <SectionHeader index="01" label="why now" />
+            <h2 className="section-title">Plants are more connected, and easier to reach.</h2>
+            <div className="never-grid">
+              {WHY.map(([k, h, p]) => (
+                <div className="never" key={h}>
+                  <span className="never-k">{k}</span>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="how">
           <div className="wrap">
-            <SectionHeader index="01" label="how it works" />
+            <SectionHeader index="02" label="how it works" />
             <h2 className="section-title">Three parts. Each one built to be checked.</h2>
             <figure className="console">
               <div className="console-bar">
@@ -237,7 +264,7 @@ export default function App() {
 
         <section id="never">
           <div className="wrap">
-            <SectionHeader index="02" label="what it never does" />
+            <SectionHeader index="03" label="what it never does" />
             <h2 className="section-title">The list a plant manager reads first.</h2>
             <div className="never-grid">
               {NEVER.map(([h, p]) => (
@@ -253,7 +280,7 @@ export default function App() {
 
         <section id="evidence">
           <div className="wrap">
-            <SectionHeader index="03" label="evidence" />
+            <SectionHeader index="04" label="evidence" />
             <h2 className="section-title">Measured against a software PLC.</h2>
             <div className="evidence">
               <div>
@@ -309,7 +336,7 @@ export default function App() {
 
         <section id="challenge">
           <div className="wrap">
-            <SectionHeader index="04" label="challenge it" />
+            <SectionHeader index="05" label="challenge it" />
             <div className="challenge">
               <div>
                 <h2 className="section-title">Break it, and we will say so.</h2>
@@ -341,7 +368,7 @@ export default function App() {
 
         <section id="blog">
           <div className="wrap">
-            <SectionHeader index="05" label="from the blog" />
+            <SectionHeader index="06" label="from the blog" />
             <div className="blog-head">
               <h2 className="section-title">What we got wrong, and what we changed.</h2>
               <a className="more" href="/blog/">All posts →</a>
@@ -361,7 +388,7 @@ export default function App() {
 
         <section id="questions">
           <div className="wrap">
-            <SectionHeader index="06" label="questions" />
+            <SectionHeader index="07" label="questions" />
             <h2 className="section-title">Straight answers.</h2>
             <div className="faq">
               {FAQ.map(([q, a]) => (
@@ -376,7 +403,7 @@ export default function App() {
 
         <section id="pilot">
           <div className="wrap">
-            <SectionHeader index="07" label="pilot" />
+            <SectionHeader index="08" label="pilot" />
             <div className="pilot">
               <div>
                 <h2 className="section-title">30 days on one segment you choose.</h2>
