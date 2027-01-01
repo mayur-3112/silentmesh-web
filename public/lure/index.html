@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--l-rim) !important;}
       <img class="hero-mark" src="lure-mark.png" alt="SilentMesh Lure mark: a glowing lime crescent on a dark tile" width="148" height="148">
       <span class="kicker">free &middot; open source &middot; mit or apache-2.0</span>
       <h1>SilentMesh Lure</h1>
-      <div class="byline">Lure by SilentMesh &middot; v0.1.0b5 beta &middot; updated 3 December 2026</div>
+      <div class="byline">Lure by SilentMesh &middot; v0.1.0b6 beta &middot; updated 1 January 2027</div>
       <p class="tagline">Planted credentials that give the attacker away.</p>
       <p>A quiet safety net for any network, from a home router to a data centre. Free for everyone. Attackers often get in with a stolen VPN or jump-host login, then hunt for more saved passwords. Lure plants fake ones. If anyone tries to use one, you get an alert naming the file and where you planted it.</p>
       <div class="ctas">
@@ -431,7 +431,7 @@ listening: rdp 3389, http 8080, openvpn 1194
       <div class="feat"><h3>An operator console</h3><p><code>lure listen --ui</code> opens a local dashboard: one incident per source, a timeline with the MITRE ATT&amp;CK technique, a live feed, bait inventory, CSV and JSON export, and a button that fires a real test login at your own listener.</p></div>
       <div class="feat"><h3>Alerts where you already are</h3><p>Desktop popups on Windows, Linux and macOS, email through your own Gmail or Outlook, Slack, Teams, Discord and ntfy, syslog for your SIEM. A &ldquo;still listening&rdquo; message every 7 days means silence never means &ldquo;is it broken?&rdquo;.</p></div>
       <div class="feat"><h3>A tamper alarm</h3><p>An intruder who finds Lure may simply stop it. <code>--alive-url</code> pings a dead-man service every few minutes, so you hear about it when the pings stop. Each line of the alert log carries a hash of the one before, so <code>lure log verify</code> shows an edited or removed line.</p></div>
-      <div class="feat"><h3>For AI agents too</h3><p>An MCP server lets AI assistants read alerts, check status and set baits up. It is listed in the official MCP Registry, on Glama and on Serverdex.</p><p class="badge-row"><a href="https://serverdex.io/server/io-github-silentmesh-systems-lure?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Lure — listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure"><img src="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure/badges/score.svg" alt="Lure MCP server rated on Glama" height="40" loading="lazy"></a></p></div>
+      <div class="feat"><h3>For AI agents too</h3><p>An MCP server lets AI assistants read alerts, check status and set baits up. It is listed in the official MCP Registry, on Glama and on Serverdex.</p><p class="badge-row"><a href="https://serverdex.io/server/io-github-silentmesh-systems-lure?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Lure, listed on Serverdex" width="123" height="40" loading="lazy"></a> <a href="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure"><img src="https://glama.ai/mcp/servers/SilentMesh-Systems/Lure/badges/score.svg" alt="Lure MCP server rated on Glama" height="40" loading="lazy"></a></p></div>
       <div class="feat"><h3>Updates only with your yes</h3><p>Lure checks PyPI once a day and only tells you. <code>lure update</code> shows what changed and installs only when you type yes. Releases publish only after tests pass and a reviewer approves.</p></div>
     </div>
   </section>
@@ -451,6 +451,16 @@ listening: rdp 3389, http 8080, openvpn 1194
     <p>What it does not catch, as the record states: data with no trap in it, copies that change the values, and channels Lure is not hooked into. The one missed run was a real password emailed out on its own. <a href="https://github.com/SilentMesh-Systems/Lure/blob/main/docs/test-record-2026-11.md" target="_blank" rel="noopener noreferrer">Read the full test record</a>.</p>
   </section>
 
+  <section aria-labelledby="new-b6">
+    <h2 id="new-b6">New in 0.1.0b6</h2>
+    <p class="lead">Released 20 December 2026. Lure can now explain what a burst of alerts adds up to, and it is now available under MIT or Apache-2.0.</p>
+    <div class="grid2">
+      <div class="feat"><h3>Optional AI triage</h3><p><code>lure triage</code> asks a language model what recent alerts add up to and what to check first, next to Lure's own rule-based verdicts, which it never changes. Off by default. Use a local model through Ollama, so nothing leaves the machine, or Claude. Only allowlisted alert fields are sent, never details of your real secrets, and <code>--json</code> shows exactly what would be sent.</p></div>
+      <div class="feat"><h3>MIT or Apache-2.0</h3><p>Lure is now dual-licensed: use it under MIT or Apache-2.0, your choice. Releases up to 0.1.0b5 stay Apache-2.0 only.</p></div>
+    </div>
+    <p>Upgrade with <code>lure update</code>. Full list in the <a href="https://github.com/SilentMesh-Systems/Lure/releases/tag/v0.1.0b6" target="_blank" rel="noopener noreferrer">release notes</a>.</p>
+  </section>
+
   <section aria-labelledby="next">
     <h2 id="next">New in 0.1.0b5</h2>
     <p class="lead">Released 3 December 2026. Lure now guards your real secrets and the AI agents on your machine, and tells you every week that it is working. Everything stays local.</p>
@@ -462,7 +472,7 @@ listening: rdp 3389, http 8080, openvpn 1194
       <div class="feat"><h3>A weekly digest</h3><p>The weekly &ldquo;still listening&rdquo; message now classifies every touch (scanner, password guessing, bait used, agent turned, real secret left) with its ATT&amp;CK technique, and calls background noise noise. <code>lure digest</code> runs it any time.</p></div>
       <div class="feat"><h3>A monthly fire drill</h3><p>Lure sends itself a one-time test login a minute after it starts and every 30 days, and the digest says it passed. Releases now ship SHA256SUMS and PyPI provenance attestations.</p></div>
     </div>
-    <p>Upgrade with <code>lure update</code>. Full list in the <a href="https://github.com/SilentMesh-Systems/Lure/releases/tag/v0.1.0b5" target="_blank" rel="noopener noreferrer">release notes</a>. The test record numbers above will be measured again on 0.1.0b5.</p>
+    <p>Upgrade with <code>lure update</code>. Full list in the <a href="https://github.com/SilentMesh-Systems/Lure/releases/tag/v0.1.0b5" target="_blank" rel="noopener noreferrer">release notes</a>. The test record numbers above were measured before 0.1.0b5 and have not yet been measured again.</p>
   </section>
 
   <section aria-labelledby="quick-start">

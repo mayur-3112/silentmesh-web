@@ -38,7 +38,7 @@ const STRENGTHS = [
   { n: "0", l: "plant packets dropped, 20,000 random packets per kernel, every run" },
   { n: "5", l: "Linux kernels, 6.6 to 7.2, in the fail-open suite on every change" },
   { n: "0", l: "crashes in 5,937 structured fuzz cases across seven decoys" },
-  { n: "101.3 ms", l: "Modbus decoy median, against 100.9 ms on a real PLC" },
+  { n: "101.3 ms", l: "Modbus decoy median, against 100.9 ms on OpenPLC, a software PLC" },
 ];
 
 const HOW = [
@@ -78,13 +78,13 @@ const FIGURES = [
 const RETRACTED = [
   ["0.52 ms interception, ±2 ns jitter, under 4.2 MB memory", "retracted 9 August 2026 after our own audit: could not be verified"],
   ["95.6 ms Modbus median", "superseded 3 October 2026: it was mostly a database write, and a safety change had quietly made the decoy answer in 24 ms"],
-  ["55 ms decoy round trip", "superseded 4 September 2026 by a measurement beside a real PLC"],
+  ["55 ms decoy round trip", "superseded 4 September 2026 by a measurement beside OpenPLC, a software PLC"],
   ["kernel 5.15 or newer", "corrected: the floor is 6.6, where TCX exists"],
 ];
 
 const POSTS = [
   { href: "/blog/faster-when-we-made-it-safer/", date: "3 October 2026", title: "Our decoy got faster when we made it safer",
-    ex: "Our published PLC-like timing was mostly a database write. A security fix removed the write, and the decoy quietly started answering four times faster than a real PLC." },
+    ex: "Our published PLC-like timing was mostly a database write. A security fix removed the write, and the decoy quietly started answering four times faster than the software PLC it imitates." },
   { href: "/blog/fuzzing-that-ran-nothing/", date: "3 October 2026", title: "Our Go fuzzing ran nothing, and every check was green",
     ex: "For three days the fuzz step passed in 0.6 seconds having fuzzed nothing. A failing command inside a shell for-list is not caught by set -e." },
 ];
@@ -95,7 +95,7 @@ const FAQ = [
   ["Can SilentMesh disrupt a plant?",
    "It is built not to. It never sits inline and never blocks or drops traffic: one host beside the network, and a kernel program that can only pass a packet or hand it to a decoy. If the software stops, the kernel lets go. In tests 20,000 random packets per kernel passed byte for byte on five Linux kernels."],
   ["Can an attacker tell a SilentMesh decoy from a real PLC?",
-   "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster."],
+   "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on OpenPLC, an open-source software PLC, while a common honeypot answers 21 times faster."],
   ["Does SilentMesh use AI to decide what is an attack?",
    "No. Verdicts come from fixed rules, and every incident shows the reasons behind it."],
   ["Does any plant data leave the site?",
@@ -136,7 +136,7 @@ export default function App() {
         <section className="lure-hero" aria-labelledby="lure-h">
           <div className="wrap lure-grid">
             <div>
-              <span className="lure-kicker">Free · open source · now 0.1.0b5</span>
+              <span className="lure-kicker">Free · open source · now 0.1.0b6</span>
               <h1 id="lure-h" className="lure-title">SilentMesh <span>Lure</span></h1>
               <p className="lure-tag">Planted credentials that give the attacker away.</p>
               <p className="lure-lede">Fake passwords, saved Remote Desktop files and vendor VPN profiles, planted where intruders look. The moment anyone tries one, you get an alert naming the file and where you planted it. A quiet safety net for any network, from a home router to a data centre. Free, and your alerts go only to you.</p>
@@ -254,7 +254,7 @@ export default function App() {
         <section id="evidence">
           <div className="wrap">
             <SectionHeader index="03" label="evidence" />
-            <h2 className="section-title">Measured beside a real PLC.</h2>
+            <h2 className="section-title">Measured against a software PLC.</h2>
             <div className="evidence">
               <div>
                 <p className="body">
@@ -276,7 +276,7 @@ export default function App() {
                 </div>
                 <p className="note">
                   The honeypot and a plain server answer 21 and 126 times faster.
-                  Spread: 3.0 ms interquartile range against the real PLC's
+                  Spread: 3.0 ms interquartile range against the software PLC's
                   1.8 ms, down from 32.3 ms. A side-by-side rerun is next.{" "}
                   <a className="inline" href="/blog/faster-when-we-made-it-safer/">What went wrong →</a>
                 </p>
@@ -317,9 +317,8 @@ export default function App() {
                   The product rests on three claims: an attacker cannot tell a
                   decoy from a real controller, cannot get past the kernel hook to
                   a real device, and cannot switch it off without authorisation.
-                  Eight researchers, working black-box with no source, are
-                  attacking exactly those claims on an isolated range for eight
-                  weeks.
+                  One independent researcher tested it black-box in July 2026
+                  and found two problems. We fixed both.
                 </p>
                 <p className="body">
                   Found a way? Write to <a className="inline" href="mailto:founder@silentmesh.me">founder@silentmesh.me</a>.
@@ -435,7 +434,7 @@ export default function App() {
           </div>
           <div className="foot-bottom">
             <span className="terminal-line">SilentMesh Systems · Bengaluru, India · built for industrial networks worldwide</span>
-            <span className="kicker faint">© 2026 SilentMesh Systems</span>
+            <span className="kicker faint">© 2027 SilentMesh Systems</span>
           </div>
         </div>
       </footer>

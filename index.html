@@ -81,7 +81,7 @@
       "name": "Can an attacker tell a SilentMesh decoy from a real PLC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster."
+        "text": "Timing is the cheapest test, so the decoys answer in a real controller's scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on OpenPLC, an open-source software PLC, while a common honeypot answers 21 times faster."
       }
     },
     {
@@ -142,7 +142,7 @@
       <h3>Can SilentMesh disrupt a plant?</h3>
       <p>It is built not to. It never sits inline and never blocks or drops traffic: one host beside the network, and a kernel program that can only pass a packet or hand it to a decoy. If the software stops, the kernel lets go. In tests 20,000 random packets per kernel passed byte for byte on five Linux kernels.</p>
       <h3>Can an attacker tell a SilentMesh decoy from a real PLC?</h3>
-      <p>Timing is the cheapest test, so the decoys answer in a real controller&#x27;s scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on a real PLC, while a common honeypot answers 21 times faster.</p>
+      <p>Timing is the cheapest test, so the decoys answer in a real controller&#x27;s scan-cycle band: a Modbus median of 101.3 ms against 100.9 ms on OpenPLC, an open-source software PLC, while a common honeypot answers 21 times faster.</p>
       <h3>Does SilentMesh use AI to decide what is an attack?</h3>
       <p>No. Verdicts come from fixed rules, and every incident shows the reasons behind it.</p>
       <h3>Does any plant data leave the site?</h3>
@@ -156,7 +156,7 @@
         <li>Fail-open tested on every code change on Linux kernels 6.6 to 7.2.</li>
         <li>20,000 random plant packets per kernel returned byte for byte, none dropped.</li>
         <li>5,937 structured fuzz cases across seven decoys, zero crashes.</li>
-        <li>Modbus decoy median response 101.3 ms (3 October 2026) against 100.9 ms on a real OpenPLC (4 September 2026).</li>
+        <li>Modbus decoy median response 101.3 ms (3 October 2026) against 100.9 ms on OpenPLC, an open-source software PLC (4 September 2026).</li>
         <li>External penetration test: two findings, both fixed during the engagement.</li>
       </ul>
       <p>Pilots: 30 days on one plant segment, monitor-only first, pass criteria agreed in writing. Contact founder@silentmesh.me.</p>

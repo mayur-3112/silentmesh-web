@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.silentmesh.me/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.silentmesh.me/blog/tests-that-could-not-fail/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.silentmesh.me/security/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://www.silentmesh.me/blog/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,12 +74,12 @@
   </url>
   <url>
     <loc>https://www.silentmesh.me/blog/faster-when-we-made-it-safer/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.silentmesh.me/lure/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
