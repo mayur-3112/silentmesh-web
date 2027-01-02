@@ -356,7 +356,6 @@ export default function App() {
               <div className="row">
                 <a className="btn fill" href="/pilot/">Run a pilot</a>
                 <a className="btn" href="/plant/">Build your plant</a>
-                <a className="txt" href="#film">Watch the film</a>
               </div>
             </div>
             <Chakravyuh />
@@ -475,23 +474,10 @@ export default function App() {
           </div>
         </section>
 
-        <section id="film" aria-labelledby="film-h">
-          <div className="wrap">
-            <Head n="06" label="The film" id="film-h">The plant is the fortress.<br /><span className="g">We are the tripwire.</span></Head>
-            <div className="film">
-              <video controls muted playsInline preload="metadata" poster="/how-it-works/poster.jpg"
-                     aria-label="Film: the plant is the fortress, SilentMesh is the tripwire inside it.">
-                <source src="/how-it-works/silentmesh-film.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <p className="note">150 second film with illustrative addresses. <a className="in" href="/how-it-works/">Open the interactive version</a>. For banks and payment operators, <a className="in" href="/bfsi/">watch the bank film</a>. A scan reaching a decoy, on screen: <a className="in" href="/demo.mp4">the demo</a>.</p>
-          </div>
-        </section>
-
         <section id="lure" className="tight" aria-labelledby="lure-h">
           <div className="wrap lure-in">
             <div>
-              <Head n="07" label="Lure · free and open source" id="lure-h">Leave a key out.<br /><span className="g">See who takes it.</span></Head>
+              <Head n="06" label="Lure · free and open source" id="lure-h">Leave a key out.<br /><span className="g">See who takes it.</span></Head>
               <p className="lede">Planted passwords and keys for any network, and traps for hijacked AI agents. Opening a bait does nothing. Using one tells you, and only you. Now 0.1.0b6.</p>
               <div className="row">
                 <a className="btn" href="/lure/">How Lure works</a>
@@ -508,7 +494,7 @@ export default function App() {
 
         <section id="pilot" aria-labelledby="pilot-h">
           <div className="wrap">
-            <Head n="08" label="Pilot" id="pilot-h">30 days on one<br /><span className="g">segment you choose.</span></Head>
+            <Head n="07" label="Pilot" id="pilot-h">30 days on one<br /><span className="g">segment you choose.</span></Head>
             <ol className="tl" aria-label="Pilot timeline">
               <li style={{ "--x": "0%" }}><b>Day 0</b><span>One Linux host on one segment. Two weeks watch-only: it observes and changes nothing.</span></li>
               <li style={{ "--x": "32%" }} className="on"><b>Day 14</b><span>Decoys on for 30 days, against pass criteria agreed in writing first: no impact, never initiates, fails open.</span></li>
@@ -532,7 +518,7 @@ export default function App() {
 
         <section id="blog" className="tight" aria-labelledby="blog-h">
           <div className="wrap">
-            <Head n="09" label="From the blog" id="blog-h">What we got wrong,<br />and what we changed.</Head>
+            <Head n="08" label="From the blog" id="blog-h">What we got wrong,<br />and what we changed.</Head>
             <div className="posts">
               {POSTS.map((p) => (
                 <a className="post" href={p.href} key={p.href}>
@@ -548,7 +534,7 @@ export default function App() {
 
         <section id="answers" className="tight" aria-labelledby="ans-h">
           <div className="wrap">
-            <Head n="10" label="Answers" id="ans-h">Straight answers.</Head>
+            <Head n="09" label="Answers" id="ans-h">Straight answers.</Head>
             <div className="qa">
               {FAQ.map(([q, a]) => (
                 <div className="q" key={q}><h3>{q}</h3><p>{a}</p></div>
@@ -564,7 +550,7 @@ export default function App() {
           <nav className="fnav" aria-label="Footer">
             <a href="/plant/">Build your plant</a>
             <a href="/pilot/">Pilot</a>
-            <a href="/how-it-works/">Film</a>
+            <a href="/how-it-works/">How it works</a>
             <a href="/bfsi/">Banks</a>
             <a href="/lure/">Lure</a>
             <a href="/security/">Security</a>
