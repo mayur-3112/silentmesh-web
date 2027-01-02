@@ -80,7 +80,7 @@ const BENCH = [
 ];
 
 const FIGURES = [
-  ["+0.5 µs", "median added latency", "paired benchmark, single environment, four trials"],
+  ["+0.15 µs", "median added cost of the hooks, idle (+0.78 µs under a storm)", "72-hour paired test on a cloud test machine, not a plant"],
   ["17 to 45 ns", "program time per packet", "BPF_PROG_TEST_RUN, five kernels"],
   ["5 s", "from a decoy write to a page", "detection-quality test on every kernel"],
   ["2 of 2", "pentest findings fixed in the engagement", "independent black-box test, July 2026"],
